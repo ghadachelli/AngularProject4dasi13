@@ -1,15 +1,17 @@
 import { Component, signal } from '@angular/core';
-import { Conference } from '../../models/conference';
+import { Conference } from '../../../models/conference';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
+import { Card } from '../../../core/card/card';
+import { Favorite } from '../../../core/favorite/favorite';
 @Component({
   selector: 'app-conference-list',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, Card, Favorite],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
 export class ConferenceList {
+
   x = signal(1);
 
   constructor() {
@@ -81,7 +83,15 @@ export class ConferenceList {
       return;
     }
   }
-
+likeConference(conf: Conference) {
+  this.confList.update(list =>
+    list.map(c =>
+      c.id === conf.id
+        ? { ...c, nbLikes: c.nbLikes + 1 }
+        : c
+    )
+  );
+}
   search() {
     return this.confList().filter(conf =>
       conf.titre.toLowerCase().includes(this.searchItem.toLowerCase())

@@ -1,0 +1,33 @@
+<section class="card" style="max-width: 320px">
+
+  <img [src]="confCard().imageUrl"
+       class="card-img-top"
+       alt="conf image">
+
+  <div class="card-body">
+
+    <h4 class="card-title">
+      {{ confCard().titre | uppercase }}
+    </h4>
+
+    <p class="card-text">
+      {{ confCard().category }}
+    </p>
+
+    <p>{{ confCard().date | date:'dd-MM-yyyy' }}</p>
+
+    <button type="button"
+            class="btn-solid theme-primary"
+            (click)="addFavorite.emit(confCard())">
+      add to favorite
+    </button>
+
+    <button type="button"
+            class="btn-solid theme-primary"
+            (click)="like.emit(confCard())">
+      Liker ({{ confCard().nbLikes }})
+    </button>
+
+  </div>
+
+</section>
