@@ -1,0 +1,18 @@
+<p>conf-details works!</p>
+
+@if (confD(); as conf) {
+  <img [src]="conf.imageUrl" alt="conf image" style="max-width: 400px;">
+
+  <ul>
+    <li>Titre : {{ conf.titre }}</li>
+    <li>Catégorie : {{ conf.category }}</li>
+    <li>Description : {{ conf.description }}</li>
+    <li>Lieu : {{ conf.lieu }}</li>
+    <li>Prix : {{ conf.prix }} DT</li>
+    <li>Date : {{ conf.date | date:'dd/MM/yyyy' }}</li>
+    <li>Nombre de places : {{ conf.nbPlaces }}</li>
+    <li>Nombre de likes : {{ conf.nbLikes }}</li>
+  </ul>
+} @else {
+  <p>Conférence introuvable.</p>
+}
